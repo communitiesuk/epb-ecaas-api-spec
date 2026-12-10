@@ -86,7 +86,7 @@ model FhsMeta {
   /**
    * An identifier representing which version of HEM (the specification) was used, or available to be used, in this calculation.
    */
-  @example("0.32")
+  @example("1.0.0a9")
   hem_version: string;
 
   /**
@@ -98,7 +98,7 @@ model FhsMeta {
   /**
    * An identifier representing which version of FHS (Future Homes Standard) (the specification) was used, or available to be used, in this calculation.
    */
-  @example("0.23")
+  @example("1.0.0a9")
   fhs_version: string;
 
   /**
