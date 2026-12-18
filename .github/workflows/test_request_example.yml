@@ -12,4 +12,4 @@ jobs:
         with:
           node-version: 26.x
           cache: 'npm'
-      - run: npx -y -p ajv-cli ajv validate -s ./example_request.json -d ./schemas/fhs_input.schema.json
+      - run: npx -y -p ajv-cli ajv validate --spec=draft2019 -d ./example_request.json -s ./schemas/fhs_input.schema.json
