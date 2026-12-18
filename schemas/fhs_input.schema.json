@@ -210,11 +210,7 @@
 					"$ref": "#/$defs/StorageTank",
 					"properties": {
 						"ColdWaterSource": {
-							"type": "string",
-							"reference_to": [
-								"$.cold_water_source",
-								"$.wwhrs"
-							]
+							"type": "string"
 						}
 					},
 					"required": [
@@ -551,7 +547,6 @@
 											},
 											"HeatSourceWet": {
 												"description": "References a key (e.g., 'boiler', 'hp', 'HeatNetwork', 'hb1') in $.HeatSourceWet",
-												"reference_to": "$.heat_source_wet",
 												"title": "Heatsourcewet",
 												"type": "string"
 											}
@@ -574,7 +569,6 @@
 											},
 											"HeatSourceWet": {
 												"description": "References a key (e.g., 'boiler', 'hp', 'HeatNetwork', 'hb1') in $.HeatSourceWet",
-												"reference_to": "$.heat_source_wet",
 												"title": "Heatsourcewet",
 												"type": "string"
 											},
@@ -1108,13 +1102,11 @@
 														"properties": {
 															"EnergySupply": {
 																"description": "References a key (e.g., 'mains elec', 'mains gas') in $.EnergySupply",
-																"reference_to": "$.energy_supply",
 																"title": "Energysupply",
 																"type": "string"
 															},
 															"EnergySupply_aux": {
 																"description": "References a key in $.EnergySupply for auxiliary electrical power",
-																"reference_to": "$.energy_supply",
 																"title": "Energysupply Aux",
 																"type": "string"
 															},
@@ -5304,11 +5296,6 @@
 						},
 						"ColdWaterSource": {
 							"type": "string",
-							"reference_to": [
-								"$.cold_water_source",
-								"$.pre_heated_water_source",
-								"$.wwhrs"
-							],
 							"description": "References a key (e.g., \"mains water\") in $.ColdWaterSource"
 						}
 					},
@@ -5375,11 +5362,6 @@
 			"properties": {
 				"ColdWaterSource": {
 					"type": "string",
-					"reference_to": [
-						"$.cold_water_source",
-						"$.pre_heated_water_source",
-						"$.wwhrs"
-					],
 					"description": "References a key (e.g., \"mains water\") in $.ColdWaterSource"
 				},
 				"volume": {
