@@ -1,0 +1,15 @@
+on: [ push ]
+
+name: CI
+
+jobs:
+  build_and_test:
+    name: Rust project
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+          cache: 'npm'
+      - run: npx -y -p ajv-cli ajv validate -s ./example_request.json -d ./schemas/fhs_input.schema.json
