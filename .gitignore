@@ -1,8 +1,8 @@
 # MacOS
 .DS_Store
 
-# TypeSpec output
-openapi*.yaml
+# Default TypeSpec output
+tsp-output/
 dist/
 
 # Dependency directories

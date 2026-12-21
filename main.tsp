@@ -19,7 +19,7 @@ enum Versions {
   "0.1.0": "0.1.0"
 }
 
-@useRef("./schemas/fhs_input.schema.json")
+@useRef("./fhs_input.schema.json")
 model FhsComplianceInput {
   ...Record<unknown>;
 }
