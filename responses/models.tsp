@@ -13,60 +13,94 @@ model FhsComplianceResponse {
   /**
    * The calculated DER (Dwelling Emission Rate) of the building. Unit: kgCO₂e/m².yr.
    */
+  @example(29.85458751264378)
   dwelling_emission_rate: numeric;
 
   /**
    * The determined TER (Target Emission Rate) used for the calculation for this building. Unit: kgCO₂e/m².yr.
    */
+  @example(31.61130283648656)
   target_emission_rate: numeric;
 
   /**
    * Whether this calculation determines that the building with the provided properties complies with the Future Homes Standard for emission rate.
    */
+  @example(true)
   emission_rate_compliant: boolean;
 
   /**
    * The calculated DPER (Dwelling Primary Energy Rate) of the building. Unit: kWh/m².yr.
    */
+  @example(275.95387516860916)
   dwelling_primary_energy_rate: numeric;
 
   /**
    * The determined TPER (Target Primary Energy Rate) used for the calculation for this building. Unit: kWh/m².yr.
    */
+  @example(254.87527761542435)
   target_primary_energy_rate: numeric;
 
   /**
    * Whether the calculated Dwelling Primary Energy Rate is compliant with FHS.
    */
+  @example(false)
   primary_energy_rate_compliant: boolean;
 
   /**
    * The calculated DFEE (Dwelling Fabric Energy Efficiency) of the building. Unit: kWh/m².yr.
    */
+  @example(40.96297004171527)
   dwelling_fabric_energy_efficiency: numeric;
 
   /**
    * The determined TPEE (Target Fabric Energy Efficiency) of the building. Unit: kWh/m².yr.
    */
+  @example(33.723746175514904)
   target_fabric_energy_efficiency: numeric;
 
   /**
    * Whether the calculated Dwelling Fabric Energy Efficiency is compliant with FHS.
    */
+  @example(false)
   fabric_energy_efficiency_compliant: boolean;
 
   energy_demand: FhsEnergyDemand;
   delivered_energy_use: FhsDeliveredEnergyUse;
+  @example(#{
+    total: #{ actual: 71500.38639840852, notional: 56871.07972553885 },
+    `mains elec`: #{ actual: 70646.73200760827, notional: 56017.425334738604 },
+    `mains gas`: #{ actual: 853.6543908002442, notional: 853.6543908002442 }
+  })
   energy_use_by_fuel: Record<FhsEnergyPerformanceValue>;
 }
 
 model FhsEnergyDemand {
+  @example(#{ actual: 17.16356340928921, notional: 25.760607155988687 })
   space_heating: FhsEnergyPerformanceValue;
+   @example(#{ actual: -64.17328615921666, notional: -56.074844460081685 })
   space_cooling: FhsEnergyPerformanceValue;
 }
 
 model FhsDeliveredEnergyUse {
+  @example(#{ actual: 175.24604509413854, notional: 139.38990128808544})
   total: FhsEnergyPerformanceValue;
+  @example(#{
+    mechvent1: #{ actual: 0.34781063416353913, notional: 0 },
+    total: #{ actual: 175.24604509413854, notional: 139.38990128808544 },
+    lighting: #{ actual: 0.004627869797161936, notional: 0.0021596725720089346 },
+    Clothes_washing: #{ actual: 108.1879413550729, notional: 108.1879413550729 },
+    Fridge: #{ actual: 2.1862745085161106, notional: 2.1862745085161106 },
+    Oven: #{ actual: 1.589614115685917, notional: 1.589614115685917 },
+    Kettle: #{ actual: 1.0357616579409936, notional: 1.0357616579409936 },
+    Microwave: #{ actual: 0.2989791338236019, notional: 0.2989791338236019 },
+    Otherdevices: #{ actual: 8.318576377200134, notional: 8.318576377200134 },
+    immersion: #{ actual: 14.483917676567225, notional: 0.0 },
+    main1: #{ actual: 31.70746941267138, notional: 0.0 },
+    main2: #{ actual: 1.3349625945025114, notional: 0.0 },
+    `cooling system1`: #{ actual: 0.05116606530398112, notional: 0.04417504143392989 },
+    `cooling system2`: #{ actual: 3.6066535193630824, notional: 2.1109348259253 },
+    Hobs: #{ actual: 2.09229017353001, notional: 2.09229017353001 },
+  })
   by_system: Record<FhsEnergyPerformanceValue>;
 }
 
