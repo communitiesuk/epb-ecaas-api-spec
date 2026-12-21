@@ -3,6 +3,7 @@ import "@typespec/openapi";
 import "@typespec/openapi3";
 import "@typespec/versioning";
 import "./responses/models.tsp";
+import "./generated-example-request.tsp";
 
 using Http;
 using OpenAPI;
@@ -19,7 +20,9 @@ enum Versions {
 }
 
 @useRef("./schemas/fhs_input.schema.json")
-model FhsComplianceInput {}
+model FhsComplianceInput {
+  ...Record<unknown>;
+}
 
 @route("/")
 @get
@@ -32,7 +35,9 @@ op ApiMetadata(): OkResponse;
 @route("/beta/future-homes-standard-compliance")
 @post
 @summary("Check Future Homes Standard (FHS) compliance")
-op FHSCompliance(
+@opExample(#{
+  parameters: #{ body: Examples.exampleRequest },
+}, #{ title: "Example FHS Compliance Request" })op FHSCompliance(
   @body
   body: FhsComplianceInput,
 ):

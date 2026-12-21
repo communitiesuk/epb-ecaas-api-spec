@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "generate": "tsp compile ."
+    "generate": "node scripts/build-examples.mjs && tsp compile ."
   },
   "peerDependencies": {
     "@typespec/compiler": "^1.19.0",
