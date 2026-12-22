@@ -466,6 +466,32 @@
 							"optimised_inverter"
 						]
 					}
+					 },
+        "$comment": "A flat array with no shading of its own may omit orientation360: on a horizontal surface the angle of incidence does not depend on it, and the wrapper sets it. The array's own shading is calculated relative to its orientation, so an array with any must declare it.",
+        "if": {
+          "anyOf": [
+            {
+              "not": {
+                "properties": {
+                  "pitch": {
+                    "const": 0
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "shading": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        },
+        "then": {
+          "required": [
+            "orientation360"
+          ]
 				}
 			}
 		},
