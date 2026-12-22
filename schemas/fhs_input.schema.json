@@ -233,6 +233,58 @@
 					},
 					"allOf": [
 						{
+							"$comment": "The fields a cylinder requires are referenced in entries of their own, beside the entry referencing the definition that declares its properties. A definition that fails contributes no annotations beyond itself, so requiring them within it reports every field of the cylinder as unexpected under unevaluatedProperties whenever one required field is absent.",
+							"if": {
+								"properties": {
+									"type": {
+										"const": "StorageTank"
+									}
+								}
+							},
+							"then": {
+								"$ref": "#/$defs/TankRequired"
+							}
+						},
+						{
+							"if": {
+								"properties": {
+									"type": {
+										"const": "SmartHotWaterTank"
+									}
+								}
+							},
+							"then": {
+								"$ref": "#/$defs/TankRequired"
+							}
+						},
+						{
+							"if": {
+								"properties": {
+									"type": {
+										"const": "SmartHotWaterTank"
+									}
+								}
+							},
+							"then": {
+								"$ref": "#/$defs/SmartHotWaterTankRequired"
+							}
+						},
+						{
+							"$ref": "#/$defs/TankHeaterPositionsRequired"
+						},
+						{
+							"if": {
+								"properties": {
+									"type": {
+										"const": "StorageTank"
+									}
+								}
+							},
+							"then": {
+								"$ref": "#/$defs/StorageTankThermostatPositionsRequired"
+							}
+						},
+						{
 							"if": {
 								"properties": {
 									"type": {
@@ -6047,6 +6099,60 @@
 				"not": {},
 				"description": "Remove this from the cold water source, leaving its entry empty. The wrapper sets the cold water feed temperatures."
 			}
+		},
+		"TankRequired": {
+			"$comment": "The fields every cylinder requires, stated apart from the definition declaring its properties and referenced beside it. A definition that fails contributes no annotations beyond itself, so one holding both reports every field of the cylinder as unexpected under unevaluatedProperties whenever a required field is absent.",
+			"required": [
+				"ColdWaterSource",
+				"volume",
+				"daily_losses",
+				"HeatSource"
+			]
+		},
+		"TankHeaterPositionsRequired": {
+			"$comment": "Every heat source of the tank declares its heater position. Required of a pre-heated tank, and of a hot water cylinder with more than one heat source, since no single default places several heat sources sensibly.",
+			"properties": {
+				"HeatSource": {
+					"additionalProperties": {
+						"required": [
+							"heater_position"
+						]
+					}
+				}
+			}
+		},
+		"StorageTankThermostatPositionsRequired": {
+			"$comment": "Every heat source of the storage tank except an immersion heater or a solar thermal system declares its thermostat position. Required in the same cases as TankHeaterPositionsRequired. An immersion heater's thermostat is set at its heater position by the wrapper, and a solar thermal system has none.",
+			"properties": {
+				"HeatSource": {
+					"additionalProperties": {
+						"if": {
+							"properties": {
+								"type": {
+									"enum": [
+										"ImmersionHeater",
+										"SolarThermalSystem"
+									]
+								}
+							}
+						},
+						"else": {
+							"required": [
+								"thermostat_position"
+							]
+						}
+					}
+				}
+			}
+		},
+		"SmartHotWaterTankRequired": {
+			"$comment": "The fields a smart cylinder requires beyond those every cylinder requires, stated apart from the definition declaring its properties for the same reason as TankRequired.",
+			"required": [
+				"EnergySupply_pump",
+				"max_flow_rate_pump_l_per_min",
+				"power_pump_kW",
+				"temp_usable"
+			]
 		},
 		"Tank": {
 			"$comment": "The initial cylinder temperature (init_temp) is not an input. The wrapper sets it to the maximum setpoint temperature so the cylinder starts the simulation fully heated.",
