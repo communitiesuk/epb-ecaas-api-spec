@@ -13,10 +13,6 @@
 			},
 			"description": "Metadata for the input file"
 		},
-		"PartGcompliance": {
-			"description": "Indication for whether Part G has been complied with",
-			"type": "boolean"
-		},
 		"PartO_active_cooling_required": {
 			"type": "boolean"
 		},
@@ -5526,7 +5522,6 @@
 		}
 	},
 	"required": [
-		"PartGcompliance",
 		"BuildingLength",
 		"BuildingWidth",
 		"NumberOfBedrooms",
