@@ -91,13 +91,13 @@
 						"properties": {
 							"start360": {
 								"description": "Starting angle of the shading segment (clockwise). (unit: \u00b0)",
-								"type": "integer",
+								"type": "number",
 								"minimum": 0,
 								"maximum": 360
 							},
 							"end360": {
 								"description": "The end angle of the shading segment (clockwise). (unit: \u00b0)",
-								"type": "integer",
+								"type": "number",
 								"minimum": 0,
 								"maximum": 360
 							},
@@ -387,7 +387,7 @@
 						"description": "The tilt angle (inclination) of the PV panel from horizontal, measured upwards facing, 0 to 90 (unit: ˚)"
 					},
 					"orientation360": {
-						"type": "integer",
+						"type": "number",
 						"minimum": 0,
 						"maximum": 360,
 						"description": "The orientation angle of the inclined surface, expressed as the geographical azimuth angle of the horizontal projection of the inclined surface normal, 0 to 360 (unit: ˚)"
@@ -3097,19 +3097,19 @@
 											"maximum": 8
 										},
 										"min_outdoor_temp": {
-											"type": "integer",
+											"type": "number",
 											"minimum": -60,
 											"maximum": 30,
 											"description": "Minimum outdoor temperature (unit: Celsius)"
 										},
 										"max_outdoor_temp": {
-											"type": "integer",
+											"type": "number",
 											"minimum": 10,
 											"maximum": 50,
 											"description": "Maximum outdoor temperature (unit: Celsius)"
 										},
 										"min_flow_temp": {
-											"type": "integer",
+											"type": "number",
 											"minimum": 20,
 											"maximum": 120,
 											"description": "Minimum flow temperature (unit: Celsius)"
@@ -5088,7 +5088,7 @@
 													],
 													"properties": {
 														"orientation360": {
-															"type": "integer",
+															"type": "number",
 															"minimum": 0,
 															"maximum": 360,
 															"description": "Degrees from north. Required for any element with a non-flat (0 or 180) pitch"
