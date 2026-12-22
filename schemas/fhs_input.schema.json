@@ -364,29 +364,6 @@
 						"then": {
 							"$ref": "#/$defs/ElectricityFuelProperties"
 						}
-					},
-					{
-						"if": {
-							"properties": {
-								"fuel": {
-									"enum": [
-										"LPG_bulk",
-										"LPG_bottled",
-										"LPG_condition_11F"
-									]
-								}
-							}
-						},
-						"then": {
-							"required": [
-								"is_export_capable"
-							],
-							"properties": {
-								"is_export_capable": {
-									"type": "boolean"
-								}
-							}
-						}
 					}
 				]
 			}
