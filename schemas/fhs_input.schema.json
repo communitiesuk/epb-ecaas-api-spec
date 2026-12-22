@@ -168,14 +168,14 @@
 		"ColdWaterSource": {
 			"type": "object",
 			"unevaluatedProperties": false,
+			"$comment": "Only the key is an input: it selects the cold water feed, which other inputs name. The wrapper sets the feed's temperatures, so the entry must be empty.",
+			"description": "Give exactly one cold water feed, 'mains water' or 'header tank', with an empty entry.",
 			"properties": {
 				"header tank": {
-					"description": "The content of this object can be blank, as the FHS wrapper will generate the HEM ColdWaterSource.",
-					"type": "object"
+					"$ref": "#/$defs/ColdWaterSourceEntry"
 				},
 				"mains water": {
-					"description": "The content of this object can be blank, as the FHS wrapper will generate the HEM ColdWaterSource.",
-					"type": "object"
+					"$ref": "#/$defs/ColdWaterSourceEntry"
 				}
 			},
 			"oneOf": [
@@ -6040,6 +6040,13 @@
 					}
 				}
 			]
+		},
+		"ColdWaterSourceEntry": {
+			"type": "object",
+			"additionalProperties": {
+				"not": {},
+				"description": "Remove this from the cold water source, leaving its entry empty. The wrapper sets the cold water feed temperatures."
+			}
 		},
 		"Tank": {
 			"$comment": "The initial cylinder temperature (init_temp) is not an input. The wrapper sets it to the maximum setpoint temperature so the cylinder starts the simulation fully heated.",
