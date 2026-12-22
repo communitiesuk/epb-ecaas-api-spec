@@ -889,8 +889,12 @@
 						"heat_network_type"
 					],
 					"dependentRequired": {
-						"heat_network_reference": ["product_reference"],
-						"sub_heat_network_name": ["product_reference"]
+						"heat_network_reference": [
+							"product_reference"
+						],
+						"sub_heat_network_name": [
+							"product_reference"
+						]
 					}
 				},
 				"else": {
